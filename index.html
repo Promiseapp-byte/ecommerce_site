@@ -1,0 +1,883 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Hub - E-commerce</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(90deg, #ff6f61, #ffb88c);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .site-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+            margin: 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo img {
+            width: 120px;
+            height: auto;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 14px;
+            color: #d81b60;
+        }
+
+        .contact-info a {
+            color: #d81b60;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #d81b60;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: #d81b60;
+        }
+
+        .banner {
+            background-color: #ffeb3b;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            color: #c2185b;
+        }
+
+        .catalog, .checkout, .payment-selection, .payment-mastercard, .payment-mtn, .payment-at, .payment-telecel, .signup, .product-description {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: none;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .catalog.active, .checkout.active, .payment-selection.active, .payment-mastercard.active, .payment-mtn.active, .payment-at.active, .payment-telecel.active, .signup.active, .product-description.active {
+            display: block;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product {
+            background: linear-gradient(135deg, #e1bee7, #f3e5f5);
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .product:hover {
+            transform: scale(1.05);
+        }
+
+        .product img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .product h3 {
+            cursor: pointer;
+            color: #0288d1;
+        }
+
+        .product button {
+            background-color: #0288d1;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .product button:hover {
+            background-color: #0277bd;
+        }
+
+        #cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cart-item {
+            background: linear-gradient(135deg, #b2ebf2, #e0f7fa);
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item button {
+            background-color: #0288d1;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 0 5px;
+        }
+
+        .cart-item button:hover {
+            background-color: #0277bd;
+        }
+
+        .total {
+            margin-top: 20px;
+            text-align: right;
+            color: #d81b60;
+        }
+
+        .checkout button, .payment-selection button, .payment-mastercard button, .payment-mtn button, .payment-at button, .payment-telecel button, .signup button, .product-description button {
+            background-color: #388e3c;
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .checkout button:hover, .payment-selection button:hover, .payment-mastercard button:hover, .payment-mtn button:hover, .payment-at button:hover, .payment-telecel button:hover, .signup button:hover, .product-description button:hover {
+            background-color: #2e7d32;
+        }
+
+        .payment-selection .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .payment-selection .option {
+            background: linear-gradient(135deg, #bbdefb, #e3f2fd);
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .payment-selection .option:hover {
+            transform: scale(1.05);
+        }
+
+        .payment-selection .option img {
+            width: 50px;
+            margin-bottom: 10px;
+        }
+
+        .payment-mastercard, .payment-mtn, .payment-at, .payment-telecel {
+            background: #ffffff;
+        }
+
+        .payment-mastercard form, .payment-mtn form, .payment-at form, .payment-telecel form, .signup form {
+            display: flex;
+            flex-direction: column;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .payment-mastercard input, .payment-mtn input, .payment-at input, .payment-telecel input, .signup input {
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #b0bec5;
+            border-radius: 4px;
+            background-color: #eceff1;
+        }
+
+        .payment-mastercard {
+            background: linear-gradient(135deg, #0288d1, #4fc3f7);
+            color: #fff;
+        }
+
+        .payment-mastercard button {
+            background-color: #01579b;
+        }
+
+        .payment-mastercard button:hover {
+            background-color: #013a63;
+        }
+
+        .payment-mtn {
+            background: linear-gradient(135deg, #ffca28, #fff176);
+            color: #333;
+        }
+
+        .payment-mtn button {
+            background-color: #f9a825;
+        }
+
+        .payment-mtn button:hover {
+            background-color: #e69500;
+        }
+
+        .payment-at {
+            background: linear-gradient(135deg, #ef5350, #f06292);
+            color: #fff;
+        }
+
+        .payment-at button {
+            background-color: #d32f2f;
+        }
+
+        .payment-at button:hover {
+            background-color: #b71c1c;
+        }
+
+        .payment-telecel {
+            background: linear-gradient(135deg, #4caf50, #81c784);
+            color: #fff;
+        }
+
+        .payment-telecel button {
+            background-color: #388e3c;
+        }
+
+        .payment-telecel button:hover {
+            background-color: #2e7d32;
+        }
+
+        .product-description img {
+            max-width: 300px;
+            margin: 0 auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .product-description a {
+            color: #0288d1;
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .product-description a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #0288d1, #4fc3f7);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .social a {
+            color: white;
+            margin: 0 10px;
+            font-size: 20px;
+            transition: color 0.2s;
+        }
+
+        .social a:hover {
+            color: #f06292;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 160px;
+                right: 20px;
+                background-color: #fff;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                padding: 10px;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .contact-info {
+                align-items: flex-start;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="site-title">Fashion Hub</div>
+        <div class="header-content">
+            <div class="logo">
+                <img src="https://via.placeholder.com/120x50?text=Logo" alt="Fashion Hub Logo">
+            </div>
+            <div class="contact-info">
+                <span>Contact: +1-555-123-4567</span>
+                <a href="mailto:contact@fashionhub.com">contact@fashionhub.com</a>
+            </div>
+            <nav>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul id="menu">
+                    <li><a onclick="showPage('catalog')">Catalog</a></li>
+                    <li><a onclick="showPage('checkout')">Checkout</a></li>
+                    <li><a onclick="showPage('payment-selection')">Payment</a></li>
+                    <li><a onclick="showPage('signup')">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="banner">10% Off on All Items!</div>
+
+    <section class="catalog active" id="catalog-page">
+        <h1>Our Collection</h1>
+        <div class="products">
+            <div class="product" data-id="1" data-name="Stylish Shirt" data-price="300" data-description="A trendy cotton shirt perfect for casual outings.">
+                <img src="https://via.placeholder.com/300x400?text=Stylish+Shirt" alt="Stylish Shirt" onclick="showProductDescription(1)">
+                <h3 onclick="showProductDescription(1)">Stylish Shirt</h3>
+                <p>GH¢300</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="2" data-name="Casual Jeans" data-price="450" data-description="Comfortable denim jeans with a modern slim fit.">
+                <img src="https://via.placeholder.com/300x400?text=Casual+Jeans" alt="Casual Jeans" onclick="showProductDescription(2)">
+                <h3 onclick="showProductDescription(2)">Casual Jeans</h3>
+                <p>GH¢450</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="3" data-name="Summer Dress" data-price="375" data-description="A breezy dress ideal for warm weather, with floral patterns.">
+                <img src="https://via.placeholder.com/300x400?text=Summer+Dress" alt="Summer Dress" onclick="showProductDescription(3)">
+                <h3 onclick="showProductDescription(3)">Summer Dress</h3>
+                <p>GH¢375</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="4" data-name="Leather Jacket" data-price="750" data-description="A stylish leather jacket for a bold, edgy look.">
+                <img src="https://via.placeholder.com/300x400?text=Leather+Jacket" alt="Leather Jacket" onclick="showProductDescription(4)">
+                <h3 onclick="showProductDescription(4)">Leather Jacket</h3>
+                <p>GH¢750</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="5" data-name="Floral Skirt" data-price="330" data-description="A vibrant skirt with floral prints, perfect for spring.">
+                <img src="https://via.placeholder.com/300x400?text=Floral+Skirt" alt="Floral Skirt" onclick="showProductDescription(5)">
+                <h3 onclick="showProductDescription(5)">Floral Skirt</h3>
+                <p>GH¢330</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="6" data-name="Hooded Sweatshirt" data-price="525" data-description="Cozy sweatshirt with a hood for casual comfort.">
+                <img src="https://via.placeholder.com/300x400?text=Hooded+Sweatshirt" alt="Hooded Sweatshirt" onclick="showProductDescription(6)">
+                <h3 onclick="showProductDescription(6)">Hooded Sweatshirt</h3>
+                <p>GH¢525</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="7" data-name="Formal Blazer" data-price="675" data-description="A sharp blazer for professional and formal occasions.">
+                <img src="https://via.placeholder.com/300x400?text=Formal+Blazer" alt="Formal Blazer" onclick="showProductDescription(7)">
+                <h3 onclick="showProductDescription(7)">Formal Blazer</h3>
+                <p>GH¢675</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="8" data-name="Knit Sweater" data-price="420" data-description="A warm knit sweater for chilly days.">
+                <img src="https://via.placeholder.com/300x400?text=Knit+Sweater" alt="Knit Sweater" onclick="showProductDescription(8)">
+                <h3 onclick="showProductDescription(8)">Knit Sweater</h3>
+                <p>GH¢420</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="9" data-name="Denim Shorts" data-price="270" data-description="Casual denim shorts for a relaxed summer look.">
+                <img src="https://via.placeholder.com/300x400?text=Denim+Shorts" alt="Denim Shorts" onclick="showProductDescription(9)">
+                <h3 onclick="showProductDescription(9)">Denim Shorts</h3>
+                <p>GH¢270</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="10" data-name="Winter Coat" data-price="900" data-description="A heavy-duty coat to keep you warm in winter.">
+                <img src="https://via.placeholder.com/300x400?text=Winter+Coat" alt="Winter Coat" onclick="showProductDescription(10)">
+                <h3 onclick="showProductDescription(10)">Winter Coat</h3>
+                <p>GH¢900</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="11" data-name="Graphic Tee" data-price="225" data-description="A trendy t-shirt with bold graphic prints.">
+                <img src="https://via.placeholder.com/300x400?text=Graphic+Tee" alt="Graphic Tee" onclick="showProductDescription(11)">
+                <h3 onclick="showProductDescription(11)">Graphic Tee</h3>
+                <p>GH¢225</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="12" data-name="Chino Pants" data-price="480" data-description="Versatile chino pants for casual or semi-formal wear.">
+                <img src="https://via.placeholder.com/300x400?text=Chino+Pants" alt="Chino Pants" onclick="showProductDescription(12)">
+                <h3 onclick="showProductDescription(12)">Chino Pants</h3>
+                <p>GH¢480</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="13" data-name="Maxi Dress" data-price="600" data-description="An elegant maxi dress for special occasions.">
+                <img src="https://via.placeholder.com/300x400?text=Maxi+Dress" alt="Maxi Dress" onclick="showProductDescription(13)">
+                <h3 onclick="showProductDescription(13)">Maxi Dress</h3>
+                <p>GH¢600</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="14" data-name="Denim Jacket" data-price="720" data-description="A durable denim jacket with a classic look.">
+                <img src="https://via.placeholder.com/300x400?text=Denim+Jacket" alt="Denim Jacket" onclick="showProductDescription(14)">
+                <h3 onclick="showProductDescription(14)">Denim Jacket</h3>
+                <p>GH¢720</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="15" data-name="Polo Shirt" data-price="360" data-description="A comfortable polo shirt for everyday wear.">
+                <img src="https://via.placeholder.com/300x400?text=Polo+Shirt" alt="Polo Shirt" onclick="showProductDescription(15)">
+                <h3 onclick="showProductDescription(15)">Polo Shirt</h3>
+                <p>GH¢360</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="16" data-name="A-Line Skirt" data-price="390" data-description="A flattering A-line skirt for a chic look.">
+                <img src="https://via.placeholder.com/300x400?text=A-Line+Skirt" alt="A-Line Skirt" onclick="showProductDescription(16)">
+                <h3 onclick="showProductDescription(16)">A-Line Skirt</h3>
+                <p>GH¢390</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="17" data-name="Track Pants" data-price="435" data-description="Comfortable track pants for active lifestyles.">
+                <img src="https://via.placeholder.com/300x400?text=Track+Pants" alt="Track Pants" onclick="showProductDescription(17)">
+                <h3 onclick="showProductDescription(17)">Track Pants</h3>
+                <p>GH¢435</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="18" data-name="Cardigan" data-price="495" data-description="A cozy cardigan for layering in cooler weather.">
+                <img src="https://via.placeholder.com/300x400?text=Cardigan" alt="Cardigan" onclick="showProductDescription(18)">
+                <h3 onclick="showProductDescription(18)">Cardigan</h3>
+                <p>GH¢495</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="19" data-name="Cargo Shorts" data-price="300" data-description="Practical cargo shorts with multiple pockets.">
+                <img src="https://via.placeholder.com/300x400?text=Cargo+Shorts" alt="Cargo Shorts" onclick="showProductDescription(19)">
+                <h3 onclick="showProductDescription(19)">Cargo Shorts</h3>
+                <p>GH¢300</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+            <div class="product" data-id="20" data-name="Trench Coat" data-price="825" data-description="A sophisticated trench coat for rainy days.">
+                <img src="https://via.placeholder.com/300x400?text=Trench+Coat" alt="Trench Coat" onclick="showProductDescription(20)">
+                <h3 onclick="showProductDescription(20)">Trench Coat</h3>
+                <p>GH¢825</p>
+                <button onclick="addToCart(this)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="checkout" id="checkout-page">
+        <h1>Your Cart</h1>
+        <div id="cart-items"></div>
+        <div class="total">
+            <h3>Total: GH¢<span id="cart-total">0</span></h3>
+        </div>
+        <button onclick="proceedToPayment()">Proceed to Payment</button>
+    </section>
+
+    <section class="payment-selection" id="payment-selection-page">
+        <h1>Choose Payment Method</h1>
+        <div class="options">
+            <div class="option" onclick="showPage('payment-mastercard')">
+                <img src="https://via.placeholder.com/50?text=Visa/MC" alt="Mastercard/Visa">
+                <p>Mastercard/Visa</p>
+            </div>
+            <div class="option" onclick="showPage('payment-mtn')">
+                <img src="https://via.placeholder.com/50?text=MTN" alt="MTN Mobile Money">
+                <p>MTN Mobile Money</p>
+            </div>
+            <div class="option" onclick="showPage('payment-at')">
+                <img src="https://via.placeholder.com/50?text=AT" alt="AirtelTigo Cash">
+                <p>AirtelTigo Cash</p>
+            </div>
+            <div class="option" onclick="showPage('payment-telecel')">
+                <img src="https://via.placeholder.com/50?text=Telecel" alt="Telecel Cash">
+                <p>Telecel Cash</p>
+            </div>
+        </div>
+        <button onclick="showPage('catalog')">Back to Catalog</button>
+    </section>
+
+    <section class="payment-mastercard" id="payment-mastercard-page">
+        <h1>Pay with Mastercard/Visa</h1>
+        <form id="mastercard-form">
+            <label for="mc-customer-name">Full Name</label>
+            <input type="text" id="mc-customer-name" placeholder="John Doe" required>
+            <label for="mc-customer-phone">Phone Number</label>
+            <input type="tel" id="mc-customer-phone" placeholder="+233123456789" required>
+            <label for="mc-delivery-address">Delivery Address</label>
+            <input type="text" id="mc-delivery-address" placeholder="123 Main St, Accra" required>
+            <label for="mc-card-number">Card Number</label>
+            <input type="text" id="mc-card-number" placeholder="1234 5678 9012 3456" required>
+            <label for="mc-expiry">Expiry Date</label>
+            <input type="text" id="mc-expiry" placeholder="MM/YY" required>
+            <label for="mc-cvv">CVV</label>
+            <input type="text" id="mc-cvv" placeholder="123" required>
+            <label for="mc-cardholder">Cardholder Name</label>
+            <input type="text" id="mc-cardholder" placeholder="John A. Doe" required>
+            <button type="submit">Place Order</button>
+        </form>
+        <p>Note: This is a placeholder form. Card details are for simulation. Order details will be sent to WhatsApp and email.</p>
+    </section>
+
+    <section class="payment-mtn" id="payment-mtn-page">
+        <h1>Pay with MTN Mobile Money</h1>
+        <form id="mtn-form">
+            <label for="mtn-customer-name">Full Name</label>
+            <input type="text" id="mtn-customer-name" placeholder="John Doe" required>
+            <label for="mtn-customer-phone">Mobile Number</label>
+            <input type="tel" id="mtn-customer-phone" placeholder="+233123456789" required>
+            <label for="mtn-delivery-address">Delivery Address</label>
+            <input type="text" id="mtn-delivery-address" placeholder="123 Main St, Accra" required>
+            <label for="mtn-otp">OTP (One-Time Password)</label>
+            <input type="text" id="mtn-otp" placeholder="Enter OTP sent to your phone" required>
+            <button type="submit">Place Order</button>
+        </form>
+        <p>Note: This is a placeholder form. OTP is for simulation. Order details will be sent to WhatsApp and email.</p>
+    </section>
+
+    <section class="payment-at" id="payment-at-page">
+        <h1>Pay with AirtelTigo Cash</h1>
+        <form id="at-form">
+            <label for="at-customer-name">Full Name</label>
+            <input type="text" id="at-customer-name" placeholder="John Doe" required>
+            <label for="at-customer-phone">Mobile Number</label>
+            <input type="tel" id="at-customer-phone" placeholder="+233123456789" required>
+            <label for="at-delivery-address">Delivery Address</label>
+            <input type="text" id="at-delivery-address" placeholder="123 Main St, Accra" required>
+            <label for="at-pin">PIN</label>
+            <input type="password" id="at-pin" placeholder="Enter your AirtelTigo PIN" required>
+            <button type="submit">Place Order</button>
+        </form>
+        <p>Note: This is a placeholder form. PIN is for simulation. Order details will be sent to WhatsApp and email.</p>
+    </section>
+
+    <section class="payment-telecel" id="payment-telecel-page">
+        <h1>Pay with Telecel Cash</h1>
+        <form id="telecel-form">
+            <label for="telecel-customer-name">Full Name</label>
+            <input type="text" id="telecel-customer-name" placeholder="John Doe" required>
+            <label for="telecel-customer-phone">Mobile Number</label>
+            <input type="tel" id="telecel-customer-phone" placeholder="+233123456789" required>
+            <label for="telecel-delivery-address">Delivery Address</label>
+            <input type="text" id="telecel-delivery-address" placeholder="123 Main St, Accra" required>
+            <label for="telecel-pin">PIN</label>
+            <input type="password" id="telecel-pin" placeholder="Enter your Telecel PIN" required>
+            <button type="submit">Place Order</button>
+        </form>
+        <p>Note: This is a placeholder form. PIN is for simulation. Order details will be sent to WhatsApp and email.</p>
+    </section>
+
+    <section class="signup" id="signup-page">
+        <h1>Sign Up</h1>
+        <form id="signup-form">
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name" placeholder="John Doe" required>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="example@domain.com" required>
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="City, Country" required>
+            <button type="submit">Sign Up</button>
+        </form>
+    </section>
+
+    <section class="product-description" id="product-description-page">
+        <h1 id="product-title"></h1>
+        <img id="product-image" src="" alt="">
+        <p id="product-price"></p>
+        <p id="product-desc"></p>
+        <button id="add-to-cart-desc" onclick="addToCartFromDescription()">Add to Cart</button>
+        <a onclick="showPage('catalog')">Back to Catalog</a>
+    </section>
+
+    <footer>
+        <div class="social">
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <p>&copy; 2025 Fashion Hub | Developed by: CyberSphere Integrated Solutions</p>
+    </footer>
+
+    <script>
+        const products = [
+            { id: "1", name: "Stylish Shirt", price: 300, description: "A trendy cotton shirt perfect for casual outings.", image: "https://via.placeholder.com/300x400?text=Stylish+Shirt" },
+            { id: "2", name: "Casual Jeans", price: 450, description: "Comfortable denim jeans with a modern slim fit.", image: "https://via.placeholder.com/300x400?text=Casual+Jeans" },
+            { id: "3", name: "Summer Dress", price: 375, description: "A breezy dress ideal for warm weather, with floral patterns.", image: "https://via.placeholder.com/300x400?text=Summer+Dress" },
+            { id: "4", name: "Leather Jacket", price: 750, description: "A stylish leather jacket for a bold, edgy look.", image: "https://via.placeholder.com/300x400?text=Leather+Jacket" },
+            { id: "5", name: "Floral Skirt", price: 330, description: "A vibrant skirt with floral prints, perfect for spring.", image: "https://via.placeholder.com/300x400?text=Floral+Skirt" },
+            { id: "6", name: "Hooded Sweatshirt", price: 525, description: "Cozy sweatshirt with a hood for casual comfort.", image: "https://via.placeholder.com/300x400?text=Hooded+Sweatshirt" },
+            { id: "7", name: "Formal Blazer", price: 675, description: "A sharp blazer for professional and formal occasions.", image: "https://via.placeholder.com/300x400?text=Formal+Blazer" },
+            { id: "8", name: "Knit Sweater", price: 420, description: "A warm knit sweater for chilly days.", image: "https://via.placeholder.com/300x400?text=Knit+Sweater" },
+            { id: "9", name: "Denim Shorts", price: 270, description: "Casual denim shorts for a relaxed summer look.", image: "https://via.placeholder.com/300x400?text=Denim+Shorts" },
+            { id: "10", name: "Winter Coat", price: 900, description: "A heavy-duty coat to keep you warm in winter.", image: "https://via.placeholder.com/300x400?text=Winter+Coat" },
+            { id: "11", name: "Graphic Tee", price: 225, description: "A trendy t-shirt with bold graphic prints.", image: "https://via.placeholder.com/300x400?text=Graphic+Tee" },
+            { id: "12", name: "Chino Pants", price: 480, description: "Versatile chino pants for casual or semi-formal wear.", image: "https://via.placeholder.com/300x400?text=Chino+Pants" },
+            { id: "13", name: "Maxi Dress", price: 600, description: "An elegant maxi dress for special occasions.", image: "https://via.placeholder.com/300x400?text=Maxi+Dress" },
+            { id: "14", name: "Denim Jacket", price: 720, description: "A durable denim jacket with a classic look.", image: "https://via.placeholder.com/300x400?text=Denim+Jacket" },
+            { id: "15", name: "Polo Shirt", price: 360, description: "A comfortable polo shirt for everyday wear.", image: "https://via.placeholder.com/300x400?text=Polo+Shirt" },
+            { id: "16", name: "A-Line Skirt", price: 390, description: "A flattering A-line skirt for a chic look.", image: "https://via.placeholder.com/300x400?text=A-Line+Skirt" },
+            { id: "17", name: "Track Pants", price: 435, description: "Comfortable track pants for active lifestyles.", image: "https://via.placeholder.com/300x400?text=Track+Pants" },
+            { id: "18", name: "Cardigan", price: 495, description: "A cozy cardigan for layering in cooler weather.", image: "https://via.placeholder.com/300x400?text=Cardigan" },
+            { id: "19", name: "Cargo Shorts", price: 300, description: "Practical cargo shorts with multiple pockets.", image: "https://via.placeholder.com/300x400?text=Cargo+Shorts" },
+            { id: "20", name: "Trench Coat", price: 825, description: "A sophisticated trench coat for rainy days.", image: "https://via.placeholder.com/300x400?text=Trench+Coat" }
+        ];
+
+        let currentProductId = null;
+
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('show');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.catalog, .checkout, .payment-selection, .payment-mastercard, .payment-mtn, .payment-at, .payment-telecel, .signup, .product-description').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            if (pageId === 'checkout') displayCart();
+            toggleMenu();
+        }
+
+        function showProductDescription(id) {
+            const product = products.find(p => p.id === id.toString());
+            if (product) {
+                currentProductId = id;
+                document.getElementById('product-title').textContent = product.name;
+                document.getElementById('product-image').src = product.image;
+                document.getElementById('product-image').alt = product.name;
+                document.getElementById('product-price').textContent = `GH¢${product.price}`;
+                document.getElementById('product-desc').textContent = product.description;
+                showPage('product-description');
+            }
+        }
+
+        function addToCart(button) {
+            const product = button.parentElement;
+            const id = product.dataset.id;
+            const name = product.dataset.name;
+            const price = parseFloat(product.dataset.price);
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`${name} added to cart!`);
+        }
+
+        function addToCartFromDescription() {
+            const product = products.find(p => p.id === currentProductId.toString());
+            if (product) {
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const existingItem = cart.find(item => item.id === product.id);
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+                alert(`${product.name} added to cart!`);
+                showPage('checkout');
+            }
+        }
+
+        function updateCartQuantity(id, change) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+                localStorage.setItem('cart', JSON.stringify(cart));
+                displayCart();
+            }
+        }
+
+        function displayCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let total = 0;
+
+            cartItems.innerHTML = '';
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.classList.add('cart-item');
+                itemElement.innerHTML = `
+                    <span>${item.name} x ${item.quantity}</span>
+                    <div>
+                        <button onclick="updateCartQuantity('${item.id}', -1)">-</button>
+                        <span>GH¢${ (item.price * item.quantity).toFixed(2) }</span>
+                        <button onclick="updateCartQuantity('${item.id}', 1)">+</button>
+                    </div>
+                `;
+                cartItems.appendChild(itemElement);
+                total += item.price * item.quantity;
+            });
+
+            total *= 0.9; // Apply 10% discount
+            cartTotal.textContent = total.toFixed(2);
+        }
+
+        function proceedToPayment() {
+            if (JSON.parse(localStorage.getItem('cart'))?.length > 0) {
+                showPage('payment-selection');
+            } else {
+                alert('Your cart is empty!');
+            }
+        }
+
+        function processOrder(customerName, customerPhone, deliveryAddress, paymentMethod) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let total = 0;
+            let orderDetails = `New Order from ${customerName}\nPhone: ${customerPhone}\nAddress: ${deliveryAddress}\nPayment Method: ${paymentMethod}\n\nItems:\n`;
+
+            cart.forEach(item => {
+                orderDetails += `${item.name} x ${item.quantity} - GH¢${(item.price * item.quantity).toFixed(2)}\n`;
+                total += item.price * item.quantity;
+            });
+
+            total *= 0.9; // Apply 10% discount
+            orderDetails += `\nTotal (after 10% discount): GH¢${total.toFixed(2)}`;
+
+            // WhatsApp notification
+            const whatsappNumber = "+233244510872";
+            const encodedMessage = encodeURIComponent(orderDetails);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+
+            // Email notification
+            const emailAddress = "elijahjonathan52@gmail.com";
+            const emailSubject = encodeURIComponent("New Order from Fashion Hub");
+            const emailBody = encodeURIComponent(orderDetails);
+            const emailUrl = `mailto:${emailAddress}?subject=${emailSubject}&body=${emailBody}`;
+            window.open(emailUrl, '_blank');
+
+            alert(`Order submitted via ${paymentMethod}! Details sent to WhatsApp and email. (Payment is a simulation.)`);
+            localStorage.removeItem('cart');
+            showPage('catalog');
+        }
+
+        document.getElementById('mastercard-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const customerName = document.getElementById('mc-customer-name').value;
+            const customerPhone = document.getElementById('mc-customer-phone').value;
+            const deliveryAddress = document.getElementById('mc-delivery-address').value;
+            processOrder(customerName, customerPhone, deliveryAddress, 'Mastercard/Visa');
+        });
+
+        document.getElementById('mtn-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const customerName = document.getElementById('mtn-customer-name').value;
+            const customerPhone = document.getElementById('mtn-customer-phone').value;
+            const deliveryAddress = document.getElementById('mtn-delivery-address').value;
+            processOrder(customerName, customerPhone, deliveryAddress, 'MTN Mobile Money');
+        });
+
+        document.getElementById('at-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const customerName = document.getElementById('at-customer-name').value;
+            const customerPhone = document.getElementById('at-customer-phone').value;
+            const deliveryAddress = document.getElementById('at-delivery-address').value;
+            processOrder(customerName, customerPhone, deliveryAddress, 'AirtelTigo Cash');
+        });
+
+        document.getElementById('telecel-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const customerName = document.getElementById('telecel-customer-name').value;
+            const customerPhone = document.getElementById('telecel-customer-phone').value;
+            const deliveryAddress = document.getElementById('telecel-delivery-address').value;
+            processOrder(customerName, customerPhone, deliveryAddress, 'Telecel Cash');
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('full-name').value;
+            const email = document.getElementById('email').value;
+            const location = document.getElementById('location').value;
+            alert(`Thank you, ${fullName}! You've signed up with ${email} from ${location}.`);
+            document.getElementById('signup-form').reset();
+            showPage('catalog');
+        });
+
+        // Show catalog by default
+        showPage('catalog');
+    </script>
+</body>
+</html>
